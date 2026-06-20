@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Board</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <h1>Доска задач</h1>
+        <p>Перетаскивай карточки между колонками</p>
+
+        <div class="toolbar">
+            <div class="add-task">
+                <input type="text" id="taskTitleInput" placeholder="Новая задача">
+                <button id="addTaskBtn">Добавить</button>
+            </div>
+            <div class="filter">
+                <input type="text" id="filterInput" placeholder="Фильтр">
+                <button id="resetFilterBtn">Сброс</button>
+            </div>
+            <div id="totalCounter">Задач: 0</div>
+        </div>
+
+        <div class="board">
+            <div class="column" data-status="todo">
+                <div class="column-header">
+                    <strong>Нужно сделать</strong>
+                    <span class="task-count" id="count-todo">0</span>
+                </div>
+                <div id="todo-list" class="task-list"></div>
+            </div>
+            <div class="column" data-status="inprogress">
+                <div class="column-header">
+                    <strong>В работе</strong>
+                    <span class="task-count" id="count-inprogress">0</span>
+                </div>
+                <div id="inprogress-list" class="task-list"></div>
+            </div>
+            <div class="column" data-status="review">
+                <div class="column-header">
+                    <strong>На проверке</strong>
+                    <span class="task-count" id="count-review">0</span>
+                </div>
+                <div id="review-list" class="task-list"></div>
+            </div>
+            <div class="column" data-status="done">
+                <div class="column-header">
+                    <strong>Готово</strong>
+                    <span class="task-count" id="count-done">0</span>
+                </div>
+                <div id="done-list" class="task-list"></div>
+            </div>
+        </div>
+
+        <div id="notifications"></div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
